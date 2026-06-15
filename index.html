@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CenteZ - Luyện Nghe Điền Từ Part 2 (1) | 191 câu - 24 nhóm</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 24px 28px 40px;
+        }
+        h1 { font-size: 1.9rem; margin: 0 0 5px; color: #0f3b5c; }
+        .sub { text-align: center; color: #4b6f8c; border-bottom: 2px solid #cbdde9; padding-bottom: 15px; margin-bottom: 25px; }
+        .section-card { background: #ffffff; border-radius: 24px; margin-bottom: 40px; box-shadow: 0 5px 18px rgba(0,0,0,0.05); border: 1px solid #e2edf2; }
+        .section-header { background: #f8fafc; padding: 16px 24px; border-bottom: 2px solid #cbdde9; border-radius: 24px 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+        .section-title { font-size: 1.45rem; font-weight: 700; background: linear-gradient(135deg, #1e6f5c, #289672); background-clip: text; -webkit-background-clip: text; color: transparent; margin: 0; }
+        .audio-player { background: #f1f5f9; padding: 6px 16px; border-radius: 60px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .audio-player span { font-size: 0.85rem; font-weight: 600; color: #1e4663; }
+        audio { height: 38px; border-radius: 40px; outline: none; }
+        .questions-area { padding: 20px 24px 24px; }
+        .question-row { background: #fefefe; border-left: 4px solid #cbdde9; padding: 10px 16px; margin-bottom: 12px; border-radius: 16px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 1rem; }
+        .question-text { font-weight: 500; color: #1a3852; word-break: break-word; flex: 1; }
+        input { padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 40px; font-size: 0.9rem; width: 150px; text-align: center; font-weight: 500; transition: 0.2s; background: white; }
+        input:focus { border-color: #2c7da0; box-shadow: 0 0 0 3px rgba(44,125,160,0.2); outline: none; }
+        .correct { background-color: #ccf0e3 !important; border-color: #2c7a4d !important; color: #0b3b2a; }
+        .incorrect { background-color: #ffe2e2 !important; border-color: #c7362b !important; color: #a1221a; }
+        .feedback { font-size: 0.8rem; font-weight: 600; margin-left: 5px; }
+        .feedback.right { color: #1e7e4a; }
+        .feedback.wrong { color: #c0392b; }
+        .btn-group { margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; }
+        button { background: #eef2ff; border: none; padding: 8px 20px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+        .btn-check { background: #2c7da0; color: white; }
+        .btn-check:hover { background: #1f5e7a; transform: scale(0.97);}
+        .btn-transcript { background: #334155; color: white; }
+        .btn-transcript:hover { background: #1e2a3a; }
+        .transcript-box { display: none; background: #f1f9fe; border-left: 5px solid #2c7da0; padding: 18px; margin-top: 20px; border-radius: 20px; font-size: 0.9rem; line-height: 1.5; }
+        .transcript-line { margin-bottom: 10px; border-bottom: 1px dashed #cbdde9; padding-bottom: 8px; }
+        .vietnamese { color: #2d6a4f; font-style: italic; display: block; font-size: 0.85rem; margin-top: 4px; }
+        footer { text-align: center; margin-top: 20px; font-size: 0.75rem; color: #6c8dae; }
+        @media (max-width: 680px) { .container { padding: 16px; } input { width: 120px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎧 CenteZ - Luyện Nghe Điền Từ (Part 2 - Đề 1)</h1>
+    <div class="sub">191 câu hội thoại | 24 nhóm, mỗi nhóm 1 audio | Nhấn ENTER để kiểm tra & chuyển ô</div>
+    <div id="app-root"></div>
+    <footer>📌 Đặt file audio: audio 1.mp3 đến audio 24.mp3 (cùng thư mục). Nhấn "Kiểm tra đáp án" để chấm cả nhóm.</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // DỮ LIỆU PART 2 (1) – 191 câu, chia 24 nhóm (đúng theo yêu cầu)
+    // Dựa trên file DE và DA đã cung cấp
+    // --------------------------------------------------------------
+    const GROUPS = [
+        { // GROUP 1: câu 1-8
+            id: "g1", title: "Nhóm 1: Câu 1 – 8 (Company picnic)",
+            audio: "audio 1.mp3",
+            items: [
+                { text: "1. ________ was the company picnic held?", ans: "Where" },
+                { text: "2. Where was the ________ picnic held?", ans: "company" },
+                { text: "3. Where was the company picnic ________?", ans: "held" },
+                { text: "4. (A) In ________.", ans: "April" },
+                { text: "5. (B) ________ will be provided.", ans: "Refreshments" },
+                { text: "6. (B) Refreshments will be ________.", ans: "provided" },
+                { text: "7. (C) At a ________ next to a lake.", ans: "park" },
+                { text: "8. (C) At a park next to a ________.", ans: "lake" }
+            ],
+            transcript: [
+                { eng: "(A) In April.", vi: "Vào tháng Tư." },
+                { eng: "(B) Refreshments will be provided.", vi: "Đồ ăn nhẹ sẽ được chuẩn bị." },
+                { eng: "(C) At a park next to a lake.", vi: "Tại một công viên cạnh hồ nước." }
+            ]
+        },
+        { // GROUP 2: câu 9-17
+            id: "g2", title: "Nhóm 2: Câu 9 – 17 (Who's at front desk?)",
+            audio: "audio 2.mp3",
+            items: [
+                { text: "9. ________ 's working at the front desk?", ans: "Who" },
+                { text: "10. Who's working at the ________?", ans: "front desk" },
+                { text: "11. Who's working at the front desk ________?", ans: "today" },
+                { text: "12. (A) ________ 's a difficult request.", ans: "That" },
+                { text: "13. (A) That's a difficult ________.", ans: "request" },
+                { text: "14. (B) ________ Katie Miller.", ans: "It's" },
+                { text: "15. (C) ________ room on your desk.", ans: "Make" },
+                { text: "16. (C) Make room ________ your desk.", ans: "on" },
+                { text: "17. (C) Make room on your ________.", ans: "desk" }
+            ],
+            transcript: [
+                { eng: "(A) That's a difficult request.", vi: "Đó là một yêu cầu khó." },
+                { eng: "(B) It's Katie Miller.", vi: "Đó là Katie Miller." },
+                { eng: "(C) Make room on your desk.", vi: "Dọn chỗ trên bàn của bạn đi." }
+            ]
+        },
+        { // GROUP 3: câu 18-25
+            id: "g3", title: "Nhóm 3: Câu 18 – 25 (Work together or separately?)",
+            audio: "audio 3.mp3",
+            items: [
+                { text: "18. Would you like to work ________ or separately?", ans: "together" },
+                { text: "19. Would you like to work together or ________?", ans: "separately" },
+                { text: "20. Would you like to work together or separately?", ans: "" },
+                { text: "21. (A) ________, I prefer working alone.", ans: "Actually" },
+                { text: "22. (A) Actually, I prefer working ________.", ans: "alone" },
+                { text: "23. (B) Let's ________ the company's data.", ans: "gather" },
+                { text: "24. (B) Let's gather the ________ data.", ans: "company's" },
+                { text: "25. (C) Before next ________.", ans: "Friday" }
+            ],
+            transcript: [
+                { eng: "(A) Actually, I prefer working alone.", vi: "Thực ra, tôi thích làm việc một mình hơn." },
+                { eng: "(B) Let's gather the company's data.", vi: "Hãy thu thập dữ liệu của công ty." },
+                { eng: "(C) Before next Friday.", vi: "Trước thứ Sáu tới." }
+            ]
+        },
+        { // GROUP 4: câu 26-33
+            id: "g4", title: "Nhóm 4: Câu 26 – 33 (Introduce yourself to new employee)",
+            audio: "audio 4.mp3",
+            items: [
+                { text: "26. Have you ________ yourself to the new employee?", ans: "introduced" },
+                { text: "27. Have you introduced ________ to the new employee?", ans: "yourself" },
+                { text: "28. Have you introduced yourself to the new ________?", ans: "employee" },
+                { text: "29. (A) A ________ reward system will be introduced soon.", ans: "new" },
+                { text: "30. (A) A new reward ________ will be introduced soon.", ans: "system" },
+                { text: "31. (A) A new reward system will be introduced ________.", ans: "soon" },
+                { text: "32. (B) No, I've been too ________ today.", ans: "busy" },
+                { text: "33. (C) Nice to ________ you.", ans: "meet" }
+            ],
+            transcript: [
+                { eng: "(A) A new reward system will be introduced soon.", vi: "Một hệ thống khen thưởng mới sẽ sớm được giới thiệu." },
+                { eng: "(B) No, I've been too busy today.", vi: "Chưa, hôm nay tôi quá bận." },
+                { eng: "(C) Nice to meet you.", vi: "Rất vui được gặp bạn." }
+            ]
+        },
+        { // GROUP 5: câu 34-41
+            id: "g5", title: "Nhóm 5: Câu 34 – 41 (Where does this bus go?)",
+            audio: "audio 5.mp3",
+            items: [
+                { text: "34. Where does this bus go to?", ans: "" },
+                { text: "35. Where does ________ bus go to?", ans: "this" },
+                { text: "36. Where does this ________ go to?", ans: "bus" },
+                { text: "37. (A) You need a ________ card.", ans: "transit" },
+                { text: "38. (A) You need a transit ________.", ans: "card" },
+                { text: "39. (B) The bus ________ is over there.", ans: "stop" },
+                { text: "40. (B) The bus stop is over ________.", ans: "there" },
+                { text: "41. (C) It is headed ________.", ans: "downtown" }
+            ],
+            transcript: [
+                { eng: "(A) You need a transit card.", vi: "Bạn cần thẻ chuyển tuyến." },
+                { eng: "(B) The bus stop is over there.", vi: "Trạm xe buýt ở đằng kia." },
+                { eng: "(C) It is headed downtown.", vi: "Nó đang đi đến trung tâm thành phố." }
+            ]
+        },
+        { // GROUP 6: câu 42-49
+            id: "g6", title: "Nhóm 6: Câu 42 – 49 (Elevator fixed, right?)",
+            audio: "audio 6.mp3",
+            items: [
+                { text: "42. The elevator has been repaired, right?", ans: "" },
+                { text: "43. The elevator has been ________, right?", ans: "repaired" },
+                { text: "44. (A) She ________ on the third floor.", ans: "works" },
+                { text: "45. (A) She works on the ________ floor.", ans: "third" },
+                { text: "46. (B) Yes, it is working ________.", ans: "again" },
+                { text: "47. (C) ________ not what I saw.", ans: "That's" },
+                { text: "48. (C) That's not ________ I saw.", ans: "what" },
+                { text: "49. (C) That's not what I ________.", ans: "saw" }
+            ],
+            transcript: [
+                { eng: "(A) She works on the third floor.", vi: "Cô ấy làm việc trên tầng ba." },
+                { eng: "(B) Yes, it is working again.", vi: "Đúng vậy, nó đang hoạt động trở lại." },
+                { eng: "(C) That's not what I saw.", vi: "Đó không phải là những gì tôi đã thấy." }
+            ]
+        },
+        { // GROUP 7: câu 50-57
+            id: "g7", title: "Nhóm 7: Câu 50 – 57 (Cost of window replacement)",
+            audio: "audio 7.mp3",
+            items: [
+                { text: "50. What was the cost of the window replacement?", ans: "" },
+                { text: "51. What was the cost of the window ________?", ans: "replacement" },
+                { text: "52. What was the cost of the ________ replacement?", ans: "window" },
+                { text: "53. (A) I ________ it was less than 60 dollars.", ans: "think" },
+                { text: "54. (A) I think it was ________ than 60 dollars.", ans: "less" },
+                { text: "55. (B) In a ________ store.", ans: "department" },
+                { text: "56. (C) It isn't ________ at all.", ans: "difficult" },
+                { text: "57. (C) It isn't difficult at ________.", ans: "all" }
+            ],
+            transcript: [
+                { eng: "(A) I think it was less than 60 dollars.", vi: "Tôi nghĩ nó ít hơn 60 đô la." },
+                { eng: "(B) In a department store.", vi: "Trong một cửa hàng bách hóa." },
+                { eng: "(C) It isn't difficult at all.", vi: "Nó không khó chút nào." }
+            ]
+        },
+        { // GROUP 8: câu 58-65
+            id: "g8", title: "Nhóm 8: Câu 58 – 65 (Check email tomorrow?)",
+            audio: "audio 8.mp3",
+            items: [
+                { text: "58. Will you be checking your e-mail tomorrow?", ans: "" },
+                { text: "59. Will you be ________ your e-mail tomorrow?", ans: "checking" },
+                { text: "60. Will you be checking your e-mail ________?", ans: "tomorrow" },
+                { text: "61. (A) Look at the ________.", ans: "attachment" },
+                { text: "62. (B) ________, I'll be on vacation.", ans: "Actually" },
+                { text: "63. (B) Actually, I'll be on ________.", ans: "vacation" },
+                { text: "64. (C) We accept ________ or check.", ans: "cash" },
+                { text: "65. (C) We accept cash or ________.", ans: "check" }
+            ],
+            transcript: [
+                { eng: "(A) Look at the attachment.", vi: "Hãy nhìn vào tệp đính kèm." },
+                { eng: "(B) Actually, I'll be on vacation.", vi: "Thực ra, tôi sẽ đi nghỉ." },
+                { eng: "(C) We accept cash or check.", vi: "Chúng tôi chấp nhận tiền mặt hoặc séc." }
+            ]
+        },
+        { // GROUP 9: câu 66-73
+            id: "g9", title: "Nhóm 9: Câu 66 – 73 (Consider building a fence?)",
+            audio: "audio 9.mp3",
+            items: [
+                { text: "66. Have you considered building a fence?", ans: "" },
+                { text: "67. Have you ________ building a fence?", ans: "considered" },
+                { text: "68. Have you considered building a ________?", ans: "fence" },
+                { text: "69. (A) The ________ is for sale.", ans: "house" },
+                { text: "70. (A) The house is for ________.", ans: "sale" },
+                { text: "71. (B) Yes, we're doing that ________.", ans: "next" },
+                { text: "72. (C) His ________ caused offense.", ans: "remark" },
+                { text: "73. (C) His remark caused ________.", ans: "offense" }
+            ],
+            transcript: [
+                { eng: "(A) The house is for sale.", vi: "Căn nhà đang cần bán." },
+                { eng: "(B) Yes, we're doing that next.", vi: "Vâng, chúng tôi sẽ làm điều đó tiếp theo." },
+                { eng: "(C) His remark caused offense.", vi: "Nhận xét của anh ta rất xúc phạm." }
+            ]
+        },
+        { // GROUP 10: câu 74-81
+            id: "g10", title: "Nhóm 10: Câu 74 – 81 (Subway stops early tonight?)",
+            audio: "audio 10.mp3",
+            items: [
+                { text: "74. Why did the subway stop running early tonight?", ans: "" },
+                { text: "75. Why did the subway stop ________ early tonight?", ans: "running" },
+                { text: "76. Why did the subway stop running early ________?", ans: "tonight" },
+                { text: "77. (A) Because ________ a holiday.", ans: "it's" },
+                { text: "78. (A) Because it's a ________.", ans: "holiday" },
+                { text: "79. (B) Let's get ________ at the next station.", ans: "off" },
+                { text: "80. (B) Let's get off at the next ________.", ans: "station" },
+                { text: "81. (C) No, I ________ be running tomorrow.", ans: "won't" }
+            ],
+            transcript: [
+                { eng: "(A) Because it's a holiday.", vi: "Bởi vì nay là một ngày nghỉ." },
+                { eng: "(B) Let's get off at the next station.", vi: "Hãy xuống ở trạm tiếp theo." },
+                { eng: "(C) No, I won't be running tomorrow.", vi: "Không, tôi sẽ không chạy vào ngày mai." }
+            ]
+        },
+        { // GROUP 11: câu 82-89
+            id: "g11", title: "Nhóm 11: Câu 82 – 89 (Museum tour)",
+            audio: "audio 11.mp3",
+            items: [
+                { text: "82. How was the museum tour?", ans: "" },
+                { text: "83. How was the ________ tour?", ans: "museum" },
+                { text: "84. (A) The window ________ toward the street.", ans: "faces" },
+                { text: "85. (A) The window faces toward the ________.", ans: "street" },
+                { text: "86. (B) ________ Williams Street and Keller Avenue.", ans: "Between" },
+                { text: "87. (B) Between Williams Street and Keller ________.", ans: "Avenue" },
+                { text: "88. (C) It was very ________.", ans: "informative" },
+                { text: "89. (C) It was very informative.", ans: "" }
+            ],
+            transcript: [
+                { eng: "(A) The window faces toward the street.", vi: "Cửa sổ hướng ra đường." },
+                { eng: "(B) Between Williams Street and Keller Avenue.", vi: "Giữa Phố Williams và Đại lộ Keller." },
+                { eng: "(C) It was very informative.", vi: "Nó có rất nhiều thông tin." }
+            ]
+        },
+        { // GROUP 12: câu 90-96
+            id: "g12", title: "Nhóm 12: Câu 90 – 96 (Flyers not ready for event)",
+            audio: "audio 12.mp3",
+            items: [
+                { text: "90. Why aren't the flyers ready in time for the event?", ans: "" },
+                { text: "91. Why aren't the ________ ready in time for the event?", ans: "flyers" },
+                { text: "92. Why aren't the flyers ready in ________ for the event?", ans: "time" },
+                { text: "93. (A) They're not ________ flyers.", ans: "regular" },
+                { text: "94. (B) The copier ________.", ans: "malfunctioned" },
+                { text: "95. (C) It was the ________ 40th anniversary.", ans: "company's" },
+                { text: "96. (C) It was the company's 40th ________.", ans: "anniversary" }
+            ],
+            transcript: [
+                { eng: "(A) They're not regular flyers.", vi: "Chúng không phải là những tờ quảng cáo thường xuyên." },
+                { eng: "(B) The copier malfunctioned.", vi: "Máy photocopy bị trục trặc." },
+                { eng: "(C) It was the company's 40th anniversary.", vi: "Đó là lễ kỷ niệm 40 năm thành lập công ty." }
+            ]
+        },
+        { // GROUP 13: câu 97-104
+            id: "g13", title: "Nhóm 13: Câu 97 – 104 (Who's speaking at opening?)",
+            audio: "audio 13.mp3",
+            items: [
+                { text: "97. Who's ________ at tonight's opening ceremony?", ans: "speaking" },
+                { text: "98. Who's speaking at ________ 's opening ceremony?", ans: "tonight" },
+                { text: "99. Who's speaking at tonight's opening ________?", ans: "ceremony" },
+                { text: "100. (A) ________ row seats.", ans: "Front" },
+                { text: "101. (A) Front row ________.", ans: "seats" },
+                { text: "102. (B) Mr. Gibson will ________ the door.", ans: "close" },
+                { text: "103. (B) Mr. Gibson will close the ________.", ans: "door" },
+                { text: "104. (C) A famous ________.", ans: "novelist" }
+            ],
+            transcript: [
+                { eng: "(A) Front row seats.", vi: "Hàng ghế trước." },
+                { eng: "(B) Mr. Gibson will close the door.", vi: "Ông Gibson sẽ đóng cửa." },
+                { eng: "(C) A famous novelist.", vi: "Một tiểu thuyết gia nổi tiếng." }
+            ]
+        },
+        { // GROUP 14: câu 105-112
+            id: "g14", title: "Nhóm 14: Câu 105 – 112 (When to turn on AC?)",
+            audio: "audio 14.mp3",
+            items: [
+                { text: "105. When should I turn on the air conditioner?", ans: "" },
+                { text: "106. When should I turn ________ the air conditioner?", ans: "on" },
+                { text: "107. When should I turn on the air ________?", ans: "conditioner" },
+                { text: "108. (A) When it ________ 25 degrees.", ans: "reaches" },
+                { text: "109. (A) When it reaches 25 ________.", ans: "degrees" },
+                { text: "110. (B) I ________ with you.", ans: "agree" },
+                { text: "111. (C) They'll be on ________ in about an hour.", ans: "air" },
+                { text: "112. (C) They'll be on air in about an ________.", ans: "hour" }
+            ],
+            transcript: [
+                { eng: "(A) When it reaches 25 degrees.", vi: "Khi nó đạt đến 25 độ." },
+                { eng: "(B) I agree with you.", vi: "Tôi đồng ý với bạn." },
+                { eng: "(C) They'll be on air in about an hour.", vi: "Chúng sẽ được phát sóng sau khoảng một giờ nữa." }
+            ]
+        },
+        { // GROUP 15: câu 113-120
+            id: "g15", title: "Nhóm 15: Câu 113 – 120 (Which seat is mine?)",
+            audio: "audio 15.mp3",
+            items: [
+                { text: "113. Which ________ is mine?", ans: "seat" },
+                { text: "114. Which seat is ________?", ans: "mine" },
+                { text: "115. (A) ________ a comfortable chair.", ans: "It's" },
+                { text: "116. (A) It's a ________ chair.", ans: "comfortable" },
+                { text: "117. (B) Please ________ anywhere.", ans: "sit" },
+                { text: "118. (B) Please sit ________.", ans: "anywhere" },
+                { text: "119. (C) ________ that in mind.", ans: "Keep" },
+                { text: "120. (C) Keep that in ________.", ans: "mind" }
+            ],
+            transcript: [
+                { eng: "(A) It's a comfortable chair.", vi: "Đó là một chiếc ghế thoải mái." },
+                { eng: "(B) Please sit anywhere.", vi: "Vui lòng ngồi ở bất cứ đâu." },
+                { eng: "(C) Keep that in mind.", vi: "Hãy ghi nhớ điều đó." }
+            ]
+        },
+        { // GROUP 16: câu 121-128
+            id: "g16", title: "Nhóm 16: Câu 121 – 128 (Shouldn't food be served?)",
+            audio: "audio 16.mp3",
+            items: [
+                { text: "121. ________ our food have been served by now?", ans: "Shouldn't" },
+                { text: "122. Shouldn't our food ________ been served by now?", ans: "have" },
+                { text: "123. Shouldn't our food have been ________ by now?", ans: "served" },
+                { text: "124. (A) It was ________.", ans: "delicious" },
+                { text: "125. (B) Yes, the ________ is rather slow tonight.", ans: "service" },
+                { text: "126. (B) Yes, the service is rather ________ tonight.", ans: "slow" },
+                { text: "127. (C) I'll ________ the tomato pasta.", ans: "order" },
+                { text: "128. (C) I'll order the ________ pasta.", ans: "tomato" }
+            ],
+            transcript: [
+                { eng: "(A) It was delicious.", vi: "Nó rất ngon." },
+                { eng: "(B) Yes, the service is rather slow tonight.", vi: "Có, dịch vụ tối nay khá chậm." },
+                { eng: "(C) I'll order the tomato pasta.", vi: "Tôi sẽ gọi món mì ống cà chua." }
+            ]
+        },
+        { // GROUP 17: câu 129-136
+            id: "g17", title: "Nhóm 17: Câu 129 – 136 (Why not take group photo?)",
+            audio: "audio 17.mp3",
+            items: [
+                { text: "129. Why ________ we take a group photo?", ans: "don't" },
+                { text: "130. Why don't we ________ a group photo?", ans: "take" },
+                { text: "131. Why don't we take a group ________?", ans: "photo" },
+                { text: "132. (A) ________, let's do it on the steps.", ans: "Sure" },
+                { text: "133. (A) Sure, let's do it on the ________.", ans: "steps" },
+                { text: "134. (B) A ________ camera.", ans: "digital" },
+                { text: "135. (B) A digital ________.", ans: "camera" },
+                { text: "136. (C) Yes, she looks ________ in this picture.", ans: "attractive" }
+            ],
+            transcript: [
+                { eng: "(A) Sure, let's do it on the steps.", vi: "Chắc chắn rồi, hãy làm theo các bước." },
+                { eng: "(B) A digital camera.", vi: "Một máy ảnh kỹ thuật số." },
+                { eng: "(C) Yes, she looks attractive in this picture.", vi: "Vâng, cô ấy trông thật cuốn hút trong bức ảnh này." }
+            ]
+        },
+        { // GROUP 18: câu 137-144
+            id: "g18", title: "Nhóm 18: Câu 137 – 144 (New coffee maker expensive)",
+            audio: "audio 18.mp3",
+            items: [
+                { text: "137. ________ new coffee maker was very expensive.", ans: "This" },
+                { text: "138. This new coffee ________ was very expensive.", ans: "maker" },
+                { text: "139. This new coffee maker was very ________.", ans: "expensive" },
+                { text: "140. (A) He has extensive management ________.", ans: "experience" },
+                { text: "141. (A) He has extensive management experience.", ans: "" },
+                { text: "142. (B) There's a paper ________ in the copy machine.", ans: "jam" },
+                { text: "143. (B) There's a paper jam in the copy ________.", ans: "machine" },
+                { text: "144. (C) That's why the coffee ________ great.", ans: "tastes" }
+            ],
+            transcript: [
+                { eng: "(A) He has extensive management experience.", vi: "Anh ấy có nhiều kinh nghiệm quản lý." },
+                { eng: "(B) There's a paper jam in the copy machine.", vi: "Có một tờ giấy bị kẹt trong máy sao chép." },
+                { eng: "(C) That's why the coffee tastes great.", vi: "Đó là lý do tại sao cà phê lại có vị ngon như vậy." }
+            ]
+        },
+        { // GROUP 19: câu 145-152
+            id: "g19", title: "Nhóm 19: Câu 145 – 152 (Eating out or staying in?)",
+            audio: "audio 19.mp3",
+            items: [
+                { text: "145. Are you ________ out for dinner or staying in?", ans: "going" },
+                { text: "146. Are you going out for ________ or staying in?", ans: "dinner" },
+                { text: "147. Are you going out for dinner or ________ in?", ans: "staying" },
+                { text: "148. (A) I'm going to ________ delivery.", ans: "order" },
+                { text: "149. (A) I'm going to order ________.", ans: "delivery" },
+                { text: "150. (B) Please ________ the bill.", ans: "bring" },
+                { text: "151. (B) Please bring the ________.", ans: "bill" },
+                { text: "152. (C) At a ________ time.", ans: "convenient" }
+            ],
+            transcript: [
+                { eng: "(A) I'm going to order delivery.", vi: "Tôi sẽ đặt thức ăn giao hàng." },
+                { eng: "(B) Please bring the bill.", vi: "Vui lòng mang theo hóa đơn." },
+                { eng: "(C) At a convenient time.", vi: "Vào một thời điểm thuận tiện." }
+            ]
+        },
+        { // GROUP 20: câu 153-159
+            id: "g20", title: "Nhóm 20: Câu 153 – 159 (Borrow book)",
+            audio: "audio 20.mp3",
+            items: [
+                { text: "153. Would you like to ________ this book when I finish reading it?", ans: "borrow" },
+                { text: "154. Would you like to borrow this ________ when I finish reading it?", ans: "book" },
+                { text: "155. Would you like to borrow this book when I finish ________ it?", ans: "reading" },
+                { text: "156. (A) Ms. Watson will be ________ the team.", ans: "leading" },
+                { text: "157. (A) Ms. Watson will be leading the ________.", ans: "team" },
+                { text: "158. (B) I'm going to book a ________ for dinner.", ans: "table" },
+                { text: "159. (C) No, I'll get it ________ the library.", ans: "from" }
+            ],
+            transcript: [
+                { eng: "(A) Ms. Watson will be leading the team.", vi: "Cô Watson sẽ lãnh đạo nhóm." },
+                { eng: "(B) I'm going to book a table for dinner.", vi: "Tôi sẽ đặt bàn ăn tối." },
+                { eng: "(C) No, I'll get it from the library.", vi: "Không, tôi sẽ lấy nó từ thư viện." }
+            ]
+        },
+        { // GROUP 21: câu 160-167
+            id: "g21", title: "Nhóm 21: Câu 160 – 167 (Paycheck)",
+            audio: "audio 21.mp3",
+            items: [
+                { text: "160. Haven't you received a ________?", ans: "paycheck" },
+                { text: "161. Haven't you received a paycheck?", ans: "" },
+                { text: "162. Haven't you received a paycheck? (no blank)", ans: "" },
+                { text: "163. (A) No, they are ________ next week.", ans: "distributed" },
+                { text: "164. (B) Sure, I'll ________ him an e-mail.", ans: "send" },
+                { text: "165. (B) Sure, I'll send him an ________.", ans: "e-mail" },
+                { text: "166. (C) She ________ to get the promotion.", ans: "wants" },
+                { text: "167. (C) She wants to get the ________.", ans: "promotion" }
+            ],
+            transcript: [
+                { eng: "(A) No, they are distributed next week.", vi: "Chưa, lương sẽ được phát vào tuần tới." },
+                { eng: "(B) Sure, I'll send him an e-mail.", vi: "Chắc chắn rồi, tôi sẽ gửi cho anh ấy một e-mail." },
+                { eng: "(C) She wants to get the promotion.", vi: "Cô ấy muốn được thăng chức." }
+            ]
+        },
+        { // GROUP 22: câu 168-175
+            id: "g22", title: "Nhóm 22: Câu 168 – 175 (Chairs in conference room)",
+            audio: "audio 22.mp3",
+            items: [
+                { text: "168. You ________ up chairs in the conference room, didn't you?", ans: "set" },
+                { text: "169. You set up ________ in the conference room, didn't you?", ans: "chairs" },
+                { text: "170. You set up chairs in the ________ room, didn't you?", ans: "conference" },
+                { text: "171. (A) I ________ a reference book.", ans: "need" },
+                { text: "172. (A) I need a ________ book.", ans: "reference" },
+                { text: "173. (B) Yes, ________ seats in total.", ans: "200" },
+                { text: "174. (B) Yes, 200 seats in ________.", ans: "total" },
+                { text: "175. (C) No, I couldn't find the e-mail ________.", ans: "address" }
+            ],
+            transcript: [
+                { eng: "(A) I need a reference book.", vi: "Tôi cần một cuốn sách tham khảo." },
+                { eng: "(B) Yes, 200 seats in total.", vi: "Đúng vậy, có tổng cộng 200 ghế." },
+                { eng: "(C) No, I couldn't find the e-mail address.", vi: "Không, tôi không thể tìm thấy địa chỉ e-mail." }
+            ]
+        },
+        { // GROUP 23: câu 176-183
+            id: "g23", title: "Nhóm 23: Câu 176 – 183 (Alex's singing)",
+            audio: "audio 23.mp3",
+            items: [
+                { text: "176. I was very ________ with Alex's singing.", ans: "impressed" },
+                { text: "177. I was very impressed with Alex's ________.", ans: "singing" },
+                { text: "178. (A) I ________ the singer's name.", ans: "forgot" },
+                { text: "179. (A) I forgot the ________ 's name.", ans: "singer" },
+                { text: "180. (B) ________ is the concert?", ans: "Where" },
+                { text: "181. (B) Where is the ________?", ans: "concert" },
+                { text: "182. (C) Yes, he has a ________ voice.", ans: "wonderful" },
+                { text: "183. (C) Yes, he has a wonderful ________.", ans: "voice" }
+            ],
+            transcript: [
+                { eng: "(A) I forgot the singer's name.", vi: "Tôi quên tên ca sĩ rồi." },
+                { eng: "(B) Where is the concert?", vi: "Buổi hòa nhạc ở đâu?" },
+                { eng: "(C) Yes, he has a wonderful voice.", vi: "Vâng, anh ấy có một giọng hát tuyệt vời." }
+            ]
+        },
+        { // GROUP 24: câu 184-191
+            id: "g24", title: "Nhóm 24: Câu 184 – 191 (Can't get hold of George)",
+            audio: "audio 24.mp3",
+            items: [
+                { text: "184. I ________ get a hold of George.", ans: "couldn't" },
+                { text: "185. I couldn't get a ________ of George.", ans: "hold" },
+                { text: "186. (A) Hold the ________, please.", ans: "line" },
+                { text: "187. (B) Some ________ boxes.", ans: "empty" },
+                { text: "188. (B) Some empty ________.", ans: "boxes" },
+                { text: "189. (C) ________ calling back later.", ans: "Try" },
+                { text: "190. (C) Try calling ________ later.", ans: "back" },
+                { text: "191. (C) Try calling back ________.", ans: "later" }
+            ],
+            transcript: [
+                { eng: "(A) Hold the line, please.", vi: "Vui lòng giữ máy." },
+                { eng: "(B) Some empty boxes.", vi: "Một cái hộp rỗng." },
+                { eng: "(C) Try calling back later.", vi: "Hãy thử gọi lại sau." }
+            ]
+        }
+    ];
+
+    // Helper: render một group thành HTML
+    function renderGroup(group, idx) {
+        let html = `<div class="section-card" id="${group.id}">
+                        <div class="section-header">
+                            <div class="section-title">${group.title}</div>
+                            <div class="audio-player"><span>🎵 Audio:</span><audio controls src="${group.audio}"></audio></div>
+                        </div>
+                        <div class="questions-area">`;
+        group.items.forEach((item, i) => {
+            if (!item.text.includes('________') && item.text.trim() !== "") {
+                // Câu không có chỗ điền (câu full)
+                html += `<div class="question-row"><span class="question-text">${item.text}</span><span class="feedback"></span></div>`;
+                return;
+            }
+            const answer = item.ans || "";
+            const inputId = `inp_${idx}_${i}`;
+            const displayText = item.text.replace(/________/g, `<input type="text" data-ans="${answer.toLowerCase()}" id="${inputId}" class="blank-input" placeholder="...">`);
+            html += `<div class="question-row">
+                        <span class="question-text">${displayText}</span>
+                        <span class="feedback" id="fb_${inputId}"></span>
+                     </div>`;
+        });
+        html += `<div class="btn-group">
+                    <button class="btn-check" data-group="${group.id}">✅ Kiểm tra đáp án</button>
+                    <button class="btn-transcript" data-transcript="trans_${group.id}">📖 Xem giải thích & transcript</button>
+                 </div>`;
+        let transHtml = `<div class="transcript-box" id="trans_${group.id}"><strong>🎤 Transcript + Dịch nghĩa:</strong><br><br>`;
+        if(group.transcript && group.transcript.length){
+            group.transcript.forEach(t => {
+                transHtml += `<div class="transcript-line"><b>${t.eng}</b><span class="vietnamese">→ ${t.vi}</span></div>`;
+            });
+        } else {
+            transHtml += `<div class="transcript-line">📄 Nội dung bài nghe theo chủ đề trong sách.</div>`;
+        }
+        transHtml += `</div>`;
+        html += transHtml;
+        html += `</div></div>`;
+        return html;
+    }
+
+    const appRoot = document.getElementById('app-root');
+    let fullHtml = '';
+    GROUPS.forEach((g, idx) => { fullHtml += renderGroup(g, idx); });
+    appRoot.innerHTML = fullHtml;
+
+    // Hàm kiểm tra 1 input
+    function checkSingleInput(input, fbSpan) {
+        const userVal = input.value.trim().toLowerCase();
+        const correct = input.getAttribute('data-ans').toLowerCase();
+        if (userVal === "") {
+            input.classList.remove('correct','incorrect');
+            fbSpan.innerHTML = "";
+            return;
+        }
+        if (userVal === correct) {
+            input.classList.add('correct');
+            input.classList.remove('incorrect');
+            fbSpan.innerHTML = " ✓";
+            fbSpan.className = "feedback right";
+        } else {
+            input.classList.add('incorrect');
+            input.classList.remove('correct');
+            fbSpan.innerHTML = ` ✗ (Đáp án: ${input.getAttribute('data-ans')})`;
+            fbSpan.className = "feedback wrong";
+        }
+    }
+
+    function checkGroupAnswers(groupId) {
+        const section = document.getElementById(groupId);
+        const inputs = section.querySelectorAll('.blank-input');
+        inputs.forEach(inp => {
+            const fbSpan = document.getElementById('fb_' + inp.id);
+            if(fbSpan) checkSingleInput(inp, fbSpan);
+        });
+    }
+
+    function toggleTranscript(transId) {
+        const box = document.getElementById(transId);
+        if(box) box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    document.querySelectorAll('.btn-check').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const gid = btn.getAttribute('data-group');
+            if(gid) checkGroupAnswers(gid);
+        });
+    });
+    document.querySelectorAll('.btn-transcript').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const tid = btn.getAttribute('data-transcript');
+            if(tid) toggleTranscript(tid);
+        });
+    });
+
+    // Xử lý phím Enter
+    const allInputs = () => Array.from(document.querySelectorAll('.blank-input'));
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' && e.target.classList.contains('blank-input')) {
+            e.preventDefault();
+            const inputs = allInputs();
+            const idx = inputs.indexOf(e.target);
+            if(idx !== -1){
+                const fbSpan = document.getElementById('fb_' + e.target.id);
+                if(fbSpan) checkSingleInput(e.target, fbSpan);
+                const next = inputs[idx+1];
+                if(next) next.focus();
+                else e.target.blur();
+            }
+        }
+    });
+</script>
+</body>
+</html>
